@@ -39,10 +39,13 @@ const fadeUp = {
 };
 
 /**
- * On a static host (GitHub Pages) there is no server, so the contact form
- * falls back to the visitor's mail client. On Vercel it posts to `/api/contact`.
+ * On a static host (GitHub Pages) there is no server. If a form-delivery key is
+ * configured the form posts straight to the form service (no mail-client popup);
+ * otherwise it falls back to the visitor's mail client.
+ * On Vercel it posts to `/api/contact` and sends over SMTP.
  */
 const STATIC_BUILD = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+const FORM_DELIVERY_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
 
 function SkillIcon({ icon }: { icon: SkillGroup["icon"] }) {
   switch (icon) {
@@ -95,6 +98,48 @@ export function PortfolioClient() {
     if (formStatus === "sending") return;
 
     if (STATIC_BUILD) {
+      // Preferred: hand the message to a form service that delivers it by email,
+      // so nothing pops up on the visitor's machine.
+      if (FORM_DELIVERY_KEY) {
+        setFormStatus("sending");
+        setFormError("");
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: FORM_DELIVERY_KEY,
+              subject: `Portfolio message from ${senderName || "a visitor"}`,
+              from_name: "Portfolio Contact Form",
+              name: senderName,
+              email: senderEmail,
+              message: messageText,
+            }),
+          });
+
+          const data = (await response.json().catch(() => ({}))) as {
+            success?: boolean;
+            message?: string;
+          };
+
+          if (!response.ok || data.success === false) {
+            throw new Error(data.message ?? "Your message could not be sent.");
+          }
+
+          setFormStatus("success");
+          setSenderName("");
+          setSenderEmail("");
+          setMessageText("");
+        } catch (error) {
+          setFormStatus("error");
+          setFormError(
+            error instanceof Error ? error.message : "Something went wrong. Please try again."
+          );
+        }
+        return;
+      }
+
+      // No delivery key configured: fall back to the mail client.
       const subject = encodeURIComponent(
         `Portfolio Inquiry from ${senderName || "Recruiter / Client"}`
       );
@@ -1029,7 +1074,7 @@ export function PortfolioClient() {
                 )}
                 {formStatus === "sending"
                   ? "Sending…"
-                  : STATIC_BUILD
+                  : STATIC_BUILD && !FORM_DELIVERY_KEY
                     ? "Open Email App"
                     : "Send Message"}
               </button>

@@ -1,0 +1,19 @@
+# Files never uploaded to a Vercel deployment.
+#
+# `.env.local` holds real secrets AND a localhost NEXT_PUBLIC_SITE_URL that
+# would otherwise be inlined into the production build. Host values must come
+# from the Vercel project's Environment Variables instead.
+.env
+.env.local
+.env*.local
+.env.development
+.env.production.local
+
+# local build output / caches
+.next
+node_modules
+tsconfig.tsbuildinfo
+
+# editor / OS noise
+.DS_Store
+Thumbs.db

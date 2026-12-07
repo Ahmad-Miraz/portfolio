@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Download, Printer } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cvData } from "@/data/cv";
+import { withBasePath } from "@/lib/base-path";
 
 export function CvPrintControls() {
   return (
@@ -27,7 +28,7 @@ export function CvPrintControls() {
             Print / Save PDF
           </button>
           <a
-            href={cvData.personal.cvPdfPath}
+            href={withBasePath(cvData.personal.cvPdfPath)}
             download="Md_Miraj_Hossain_CV.pdf"
             className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/20 dark:hover:bg-sky-400"
           >

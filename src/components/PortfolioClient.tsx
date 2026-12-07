@@ -31,11 +31,18 @@ import {
 } from "lucide-react";
 import { cvData, type ProjectItem, type SkillGroup } from "@/data/cv";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { withBasePath } from "@/lib/base-path";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0 },
 };
+
+/**
+ * On a static host (GitHub Pages) there is no server, so the contact form
+ * falls back to the visitor's mail client. On Vercel it posts to `/api/contact`.
+ */
+const STATIC_BUILD = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 function SkillIcon({ icon }: { icon: SkillGroup["icon"] }) {
   switch (icon) {
@@ -63,7 +70,9 @@ export function PortfolioClient() {
   const [senderEmail, setSenderEmail] = useState("");
   const [messageText, setMessageText] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error" | "mailto">(
+    "idle"
+  );
   const [formError, setFormError] = useState("");
 
   const filteredProjects: ProjectItem[] =
@@ -84,6 +93,18 @@ export function PortfolioClient() {
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formStatus === "sending") return;
+
+    if (STATIC_BUILD) {
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${senderName || "Recruiter / Client"}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${messageText}`
+      );
+      window.location.href = `mailto:${cvData.personal.email}?subject=${subject}&body=${body}`;
+      setFormStatus("mailto");
+      return;
+    }
 
     setFormStatus("sending");
     setFormError("");
@@ -212,7 +233,7 @@ export function PortfolioClient() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                href={cvData.personal.cvPdfPath}
+                href={withBasePath(cvData.personal.cvPdfPath)}
                 download="Md_Miraj_Hossain_CV.pdf"
                 className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:-translate-y-0.5 hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/25 dark:hover:bg-sky-400"
               >
@@ -307,7 +328,7 @@ export function PortfolioClient() {
                 <div className="flex items-center gap-4">
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-sky-500/40 bg-slate-100 shadow-md dark:bg-slate-800 dark:shadow-sky-500/15">
                     <Image
-                      src={cvData.personal.photoPath}
+                      src={withBasePath(cvData.personal.photoPath)}
                       alt={cvData.personal.name}
                       fill
                       priority
@@ -888,7 +909,7 @@ export function PortfolioClient() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={cvData.personal.cvPdfPath}
+                  href={withBasePath(cvData.personal.cvPdfPath)}
                   download="Md_Miraj_Hossain_CV.pdf"
                   className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/20 dark:hover:bg-sky-400"
                 >
@@ -988,6 +1009,12 @@ export function PortfolioClient() {
                     {formError}
                   </p>
                 )}
+                {formStatus === "mailto" && (
+                  <p className="flex items-start gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                    Your email app is opening with the message ready — press send there to deliver it.
+                  </p>
+                )}
               </div>
 
               <button
@@ -1000,7 +1027,11 @@ export function PortfolioClient() {
                 ) : (
                   <Send className="h-4 w-4" />
                 )}
-                {formStatus === "sending" ? "Sending…" : "Send Message"}
+                {formStatus === "sending"
+                  ? "Sending…"
+                  : STATIC_BUILD
+                    ? "Open Email App"
+                    : "Send Message"}
               </button>
             </form>
           </div>

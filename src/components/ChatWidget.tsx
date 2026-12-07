@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LoaderCircle, MessageCircle, Send, X } from "lucide-react";
+import { getReply } from "@/lib/chat-brain";
 
 type ChatLink = { label: string; href: string; download?: string };
 
@@ -88,7 +89,7 @@ export function ChatWidget() {
     if (node) node.scrollTop = node.scrollHeight;
   }, [messages, pending, open]);
 
-  const send = async (raw: string) => {
+  const send = (raw: string) => {
     const text = raw.trim();
     if (!text || pending) return;
 
@@ -96,48 +97,35 @@ export function ChatWidget() {
     setInput("");
     setPending(true);
 
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
-      });
-
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        reply?: { text?: string; links?: ChatLink[]; suggestions?: string[] };
-      };
-
-      if (!response.ok || !data.ok || !data.reply?.text) {
-        throw new Error(data.error ?? "I couldn't answer that right now.");
+    // Answers are computed in the browser from `cvData`, so they work on a
+    // fully static host (GitHub Pages) with no API route. The tiny delay just
+    // lets the typing indicator read naturally.
+    window.setTimeout(() => {
+      try {
+        const reply = getReply(text);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: nextId(),
+            role: "bot",
+            text: reply.text,
+            links: reply.links,
+            suggestions: reply.suggestions,
+          },
+        ]);
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: nextId(),
+            role: "bot",
+            text: "Sorry — something went wrong while looking that up. Please try asking about his experience, skills or projects.",
+          },
+        ]);
+      } finally {
+        setPending(false);
       }
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: nextId(),
-          role: "bot",
-          text: data.reply!.text!,
-          links: data.reply?.links,
-          suggestions: data.reply?.suggestions,
-        },
-      ]);
-    } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: nextId(),
-          role: "bot",
-          text:
-            error instanceof Error
-              ? error.message
-              : "Something went wrong. Please try again in a moment.",
-        },
-      ]);
-    } finally {
-      setPending(false);
-    }
+    }, 220);
   };
 
   const lastBot = [...messages].reverse().find((message) => message.role === "bot");

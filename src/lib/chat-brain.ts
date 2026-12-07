@@ -1,4 +1,5 @@
 import { cvData, type ExperienceItem, type ProjectItem } from "@/data/cv";
+import { withBasePath } from "@/lib/base-path";
 
 export type ChatLink = { label: string; href: string; download?: string };
 
@@ -24,7 +25,7 @@ const socialLinks: ChatLink[] = [
 
 const cvLinks: ChatLink[] = [
   { label: "View CV", href: "/cv" },
-  { label: "Download CV (PDF)", href: personal.cvPdfPath, download: "Md_Miraj_Hossain_CV.pdf" },
+  { label: "Download CV (PDF)", href: withBasePath(personal.cvPdfPath), download: "Md_Miraj_Hossain_CV.pdf" },
 ];
 
 function list(items: string[]): string {

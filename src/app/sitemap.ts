@@ -1,27 +1,25 @@
 import type { MetadataRoute } from "next";
-import { cacheLife } from "next/cache";
 import { siteUrl } from "@/lib/site";
 
 /**
- * `new Date()` is a non-prerenderable value, so under Cache Components this
- * route would otherwise be generated on every request. `'use cache'` +
- * `cacheLife('max')` keeps `/sitemap.xml` static and refreshes it in the
- * background roughly monthly.
+ * Bump this when the CV content changes. Using a fixed date instead of
+ * `new Date()` keeps the sitemap prerenderable in both build modes — with
+ * Cache Components (Vercel) *and* a plain static export (GitHub Pages), where
+ * `'use cache'` is unavailable.
  */
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-  cacheLife("max");
+const LAST_MODIFIED = "2026-12-07";
 
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
-      lastModified: new Date(),
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${siteUrl}/cv`,
-      lastModified: new Date(),
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
     },

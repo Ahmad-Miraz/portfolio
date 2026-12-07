@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CvPrintControls } from "@/components/CvPrintControls";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { cvData } from "@/data/cv";
+import { withBasePath } from "@/lib/base-path";
 
 /** `https://github.com/Ahmad-Miraz` -> `github.com/Ahmad-Miraz` */
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -79,7 +80,7 @@ export default function CvPage() {
             </div>
             <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-sm border-2 border-[#1D4E89] bg-slate-100">
               <Image
-                src={cvData.personal.photoPath}
+                src={withBasePath(cvData.personal.photoPath)}
                 alt={cvData.personal.name}
                 fill
                 priority

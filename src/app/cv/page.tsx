@@ -163,7 +163,8 @@ export default function CvPage() {
                       {project.title} – {project.subtitle}
                     </h3>
                     <span className="text-xs font-medium text-slate-600">
-                      {project.organization} | {project.period}
+                      {project.organization}
+                      {project.client ? ` (${project.client})` : ""} | {project.period}
                     </span>
                   </div>
                   <ul className="mt-1.5 space-y-1 text-xs text-slate-800 sm:text-[13px]">

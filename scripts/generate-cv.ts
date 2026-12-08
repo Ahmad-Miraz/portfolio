@@ -258,7 +258,7 @@ sectionHeader("Projects");
 for (const project of cvData.projects) {
   projectBlock(
     `${project.title} – ${project.subtitle}`,
-    `${project.organization} | ${project.period}`,
+    `${project.organization}${project.client ? ` (${project.client})` : ""} | ${project.period}`,
     [
       ["Role", `${project.role}.`],
       ["Overview", project.summary],

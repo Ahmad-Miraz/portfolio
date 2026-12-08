@@ -99,7 +99,7 @@ function projectsReply(): ChatReply {
 
 function projectReply(project: ProjectItem): ChatReply {
   return {
-    text: `${project.title} — ${project.subtitle}\n${project.organization} · ${project.period}\n\n${project.summary}\n\nRole: ${project.role}\nTech: ${project.tech.join(", ")}\n\nHighlights:\n${list(
+    text: `${project.title} — ${project.subtitle}\n${project.organization}${project.client ? ` (client: ${project.client})` : ""} · ${project.period}\n\n${project.summary}\n\nRole: ${project.role}\nTech: ${project.tech.join(", ")}\n\nHighlights:\n${list(
       project.outcomes
     )}`,
     suggestions: ["What are his technical skills?", "What is his experience?"],

@@ -711,7 +711,8 @@ export function PortfolioClient() {
                   </div>
 
                   <p className="mt-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {project.organization} ·{" "}
+                    {project.organization}
+                    {project.client ? ` (${project.client})` : ""} ·{" "}
                     <span className="text-slate-700 dark:text-slate-300">{project.role}</span>
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

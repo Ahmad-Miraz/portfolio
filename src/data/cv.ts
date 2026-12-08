@@ -16,6 +16,8 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   organization: string;
+  /** End client the project was delivered for, when different from the employer. */
+  client?: string;
   period: string;
   category: "Enterprise Systems" | "Mobile Apps";
   role: string;
@@ -242,6 +244,7 @@ export const cvData = {
       title: "Audit Pulse",
       subtitle: "Audit Tracking System",
       organization: "Newgen Technology Limited",
+      client: "BRAC",
       period: "September 2025 – Present",
       category: "Enterprise Systems",
       role: "Implementation, configuration and support",

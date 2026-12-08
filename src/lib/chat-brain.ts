@@ -244,19 +244,26 @@ const JOB_TOPICS: Topic[] = [
   },
 ];
 
-const PROJECT_TOPICS: Topic[] = cvData.projects.map((project, index) => ({
-  id: `project-${index}`,
-  keywords: [
-    project.title.toLowerCase(),
-    project.subtitle.toLowerCase(),
-    ...(project.title.toLowerCase() === "naturo" ? ["e-commerce", "ecommerce", "shop"] : []),
-    ...(project.title.toLowerCase() === "vatexpert" ? ["vat", "tax"] : []),
-    ...(project.title.toLowerCase() === "anna mary" ? ["parenting"] : []),
-    ...(project.title.toLowerCase() === "sales care" ? ["salescare", "distribution"] : []),
-  ],
-  build: () => projectReply(project),
-  priority: 2,
-}));
+const PROJECT_TOPICS: Topic[] = cvData.projects.map((project, index) => {
+  const title = project.title.toLowerCase();
+  return {
+    id: `project-${index}`,
+    keywords: [
+      title,
+      project.subtitle.toLowerCase(),
+      ...(title === "naturo" ? ["e-commerce", "ecommerce", "shop"] : []),
+      ...(title === "vatxpert" ? ["vat", "tax"] : []),
+      ...(title === "anna mary" ? ["parenting"] : []),
+      ...(title === "sales care" ? ["salescare", "distribution"] : []),
+      ...(title === "audit pulse" ? ["audit", "audits", "auditing", "auditor"] : []),
+      ...(title === "c&f billing"
+        ? ["c and f", "cnf", "billing", "logistics", "clearing", "forwarding", "reconciliation"]
+        : []),
+    ],
+    build: () => projectReply(project),
+    priority: 2,
+  };
+});
 
 const TOPICS: Topic[] = [
   ...JOB_TOPICS,

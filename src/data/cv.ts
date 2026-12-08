@@ -69,7 +69,7 @@ export const cvData = {
     "Results-driven IT professional and Software Support Engineer with extensive experience in enterprise IT systems support, software implementation, and application maintenance. Adept at bridging technical operations with business requirements, offering solid expertise in VAT software solutions, sales & distribution systems, mobile application development, advanced data management, and system troubleshooting. Proven track record in preparing technical documentation, formulating Standard Operating Procedures (SOPs), conducting corporate user training, and ensuring high system availability.",
   metrics: [
     { label: "Current Role", value: "Software Support Engineer", note: "Newgen Technology Ltd." },
-    { label: "Core Focus", value: "Enterprise Systems", note: "VatExpert & Sales Care" },
+    { label: "Core Focus", value: "Enterprise Systems", note: "vatXpert & Sales Care" },
     { label: "App Engineering", value: "Flutter & Spring Boot", note: "Mobile & Backend Stack" },
     { label: "Education", value: "BSc in CSE", note: "University of Asia Pacific, 2023" },
   ],
@@ -94,7 +94,7 @@ export const cvData = {
       title: "Business Software Expertise",
       icon: "briefcase",
       skills: [
-        "VatExpert (VAT Compliance & Statutory Management)",
+        "vatXpert (VAT Compliance & Statutory Management)",
         "Sales Care (Sales & Distribution Management System)",
       ],
     },
@@ -161,7 +161,7 @@ export const cvData = {
             "Conduct user training and prepare SOPs, User Manuals and SRS documents; collaborate with the team via Jira/Git.",
         },
       ],
-      tags: ["VatExpert", "Sales Care", "MySQL", "Root Cause Analysis", "SOP / SRS", "Jira & Git"],
+      tags: ["vatXpert", "Sales Care", "MySQL", "Root Cause Analysis", "SOP / SRS", "Jira & Git"],
     },
     {
       role: "Flutter Developer",
@@ -209,7 +209,7 @@ export const cvData = {
   ] satisfies ExperienceItem[],
   projects: [
     {
-      title: "VatExpert",
+      title: "vatXpert",
       subtitle: "VAT Management Software",
       organization: "Newgen Technology Limited",
       period: "2026 – Present",
@@ -236,6 +236,43 @@ export const cvData = {
       outcomes: [
         "Monitored MySQL queries to prevent sales and inventory discrepancies.",
         "Delivered timely bug resolution, user manuals, and corporate user training.",
+      ],
+    },
+    {
+      title: "Audit Pulse",
+      subtitle: "Audit Tracking System",
+      organization: "Newgen Technology Limited",
+      period: "2024 – Present",
+      category: "Enterprise Systems",
+      role: "Implementation, configuration and support",
+      summary:
+        "Centralized digital platform for planning, monitoring and tracking internal and external audits across departments, subsidiaries and projects — improving transparency, accountability and operational efficiency.",
+      tech: ["Enterprise Deployment", "MySQL", "Audit Planning & Tracking", "Reporting & Dashboards"],
+      outcomes: [
+        "Provides a centralized audit management solution across the organization.",
+        "Improves efficiency through structured planning and monitoring.",
+        "Ensures compliance with organizational and regulatory audit requirements.",
+        "Enables real-time tracking and reporting of audits.",
+      ],
+    },
+    {
+      title: "C&F Billing",
+      subtitle: "Secure Logistics Financial Management",
+      organization: "Newgen Technology Limited",
+      period: "2024 – Present",
+      category: "Enterprise Systems",
+      role: "Implementation, configuration and support",
+      summary:
+        "Streamlines clearing and forwarding operations with dynamic threshold-based routing, financial reconciliation and cryptographic audit trails.",
+      tech: [
+        "MySQL",
+        "Threshold-based Routing",
+        "Financial Reconciliation",
+        "Cryptographic Audit Trails",
+      ],
+      outcomes: [
+        "Automates clearing and forwarding billing through dynamic threshold-based routing.",
+        "Supports financial reconciliation backed by cryptographic audit trails.",
       ],
     },
     {

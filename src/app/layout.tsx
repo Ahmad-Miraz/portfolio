@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Software Support Engineer",
     "IT Professional",
     "Flutter Developer",
-    "VatExpert",
+    "vatXpert",
     "Sales Care",
     "MySQL",
     "Java",

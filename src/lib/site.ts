@@ -9,4 +9,4 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
 export const siteTitle = "Md. Miraj Hossain | Software Support Engineer & IT Professional";
 
 export const siteDescription =
-  "Portfolio and CV of Md. Miraj Hossain — Software Support Engineer specializing in enterprise IT systems, VatExpert, Sales Care, MySQL data integrity, Flutter mobile apps, and Spring Boot.";
+  "Portfolio and CV of Md. Miraj Hossain — Software Support Engineer specializing in enterprise IT systems, vatXpert, Sales Care, MySQL data integrity, Flutter mobile apps, and Spring Boot.";

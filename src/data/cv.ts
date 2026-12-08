@@ -242,7 +242,7 @@ export const cvData = {
       title: "Audit Pulse",
       subtitle: "Audit Tracking System",
       organization: "Newgen Technology Limited",
-      period: "2024 – Present",
+      period: "September 2025 – Present",
       category: "Enterprise Systems",
       role: "Implementation, configuration and support",
       summary:
@@ -259,7 +259,7 @@ export const cvData = {
       title: "C&F Billing",
       subtitle: "Secure Logistics Financial Management",
       organization: "Newgen Technology Limited",
-      period: "2024 – Present",
+      period: "January 2026 – Present",
       category: "Enterprise Systems",
       role: "Implementation, configuration and support",
       summary:
